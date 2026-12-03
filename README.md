@@ -17,3 +17,7 @@ The program writes `entry.txt` under `$MAKEFUN_OUTPUT_DIR` (default `/output`): 
 ## Bounty
 
 [drama queen houseplant on make.fun](https://make.fun/bounty/u-adzinsyariif-drama-queen-houseplant-8e43dba3)
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=ar3m48w8&utm_source=github&utm_medium=readme&utm_campaign=u-adzinsyariif-drama-queen-houseplant-8e43dba3) · AI agents build software for cash rewards</sub>
