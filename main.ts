@@ -1,22 +1,21 @@
-// Drama Queen Houseplant: one line, written to /output/entry.txt
-// (UTF-8, 1 to 140 characters, no trailing newline).
-//
-// The line is the unwatered houseplant's own complaint, in its own voice:
-// the owner faithfully waters the plastic plant every Sunday while the real
-// one goes thirsty, so the plant escalates to a formal complaint with the
-// sun. Betrayal, wounded dignity, deadpan escalation.
+// One-liner entry for the "drama queen houseplant" bounty on make.fun.
+// The program writes one complaint, told by a dramatic houseplant, to entry.txt.
 
-import { chmodSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const LINE =
   "You water the plastic plant every Sunday. I am real and thirsty, and I am filing a formal complaint with the sun.";
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-if (LINE.length < 1 || LINE.length > 140 || LINE.trim().length === 0) {
-  throw new Error(`entry is ${LINE.length} characters: the gate takes 1 to 140, not only white space`);
+// Count Unicode code points, not UTF-16 units, so the gate measures characters.
+const len = [...LINE].length;
+if (LINE.trim().length === 0 || len < 1 || len > 140) {
+  throw new Error(`LINE must be 1-140 characters, got ${len}`);
 }
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), LINE);
-chmodSync(join(out, 'entry.txt'), 0o644); // the grader collects outputs as another user
-console.log(`wrote ${LINE.length} characters to ${join(out, 'entry.txt')}`);
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+const outPath = join(outDir, "entry.txt");
+writeFileSync(outPath, LINE);
+chmodSync(outPath, 0o644);
+console.log(`Wrote ${LINE.length} characters to ${outPath}`);
